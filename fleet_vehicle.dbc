@@ -1,0 +1,59 @@
+VERSION "synthetic fleet vehicle - invented IDs, for pipeline testing only"
+
+NS_ :
+
+BS_:
+
+BU_: ECM ESP TCM BCM TPMS
+
+BO_ 192 ENGINE_1: 8 ECM
+ SG_ EngineRPM : 0|16@1+ (0.25,0) [0|8000] "rpm" Vector__XXX
+ SG_ ThrottlePos : 16|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+ SG_ EngineLoad : 24|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+ SG_ EngineTorque : 32|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+
+BO_ 200 WHEELS_1: 8 ESP
+ SG_ WheelSpeedFL : 0|16@1+ (0.01,0) [0|250] "km/h" Vector__XXX
+ SG_ WheelSpeedFR : 16|16@1+ (0.01,0) [0|250] "km/h" Vector__XXX
+ SG_ WheelSpeedRL : 32|16@1+ (0.01,0) [0|250] "km/h" Vector__XXX
+ SG_ WheelSpeedRR : 48|16@1+ (0.01,0) [0|250] "km/h" Vector__XXX
+
+BO_ 208 CHASSIS_1: 8 ESP
+ SG_ BrakePedal : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ABS_Active : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Gear : 4|4@1+ (1,0) [0|8] "" Vector__XXX
+ SG_ BrakePressure : 8|16@1+ (0.1,0) [0|200] "bar" Vector__XXX
+ SG_ VehicleSpeed : 24|16@1+ (0.01,0) [0|250] "km/h" Vector__XXX
+
+BO_ 416 THERMAL_1: 8 ECM
+ SG_ CoolantTemp : 0|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ OilTemp : 8|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ TransTemp : 16|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ IntakeTemp : 24|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ MAF : 32|16@1+ (0.01,0) [0|655] "g/s" Vector__XXX
+
+BO_ 424 POWER_1: 8 ECM
+ SG_ OilPressure : 0|8@1+ (4,0) [0|1020] "kPa" Vector__XXX
+ SG_ BatteryVoltage : 8|16@1+ (0.001,0) [0|65] "V" Vector__XXX
+ SG_ BatteryCurrent : 24|16@1- (0.1,0) [-200|200] "A" Vector__XXX
+
+BO_ 672 TPMS_1: 8 TPMS
+ SG_ TirePressFL : 0|8@1+ (2.5,0) [0|637] "kPa" Vector__XXX
+ SG_ TirePressFR : 8|8@1+ (2.5,0) [0|637] "kPa" Vector__XXX
+ SG_ TirePressRL : 16|8@1+ (2.5,0) [0|637] "kPa" Vector__XXX
+ SG_ TirePressRR : 24|8@1+ (2.5,0) [0|637] "kPa" Vector__XXX
+ SG_ TireTempFL : 32|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ TireTempFR : 40|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ TireTempRL : 48|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ TireTempRR : 56|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+
+BO_ 928 BODY_1: 8 BCM
+ SG_ IgnitionState : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ MIL_On : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DTC_Count : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FuelLevel : 16|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+ SG_ AmbientTemp : 24|8@1+ (1,-40) [-40|215] "degC" Vector__XXX
+
+BO_ 944 ODO_1: 8 BCM
+ SG_ Odometer : 0|32@1+ (0.1,0) [0|429496729] "km" Vector__XXX
+ SG_ EngineHours : 32|24@1+ (0.1,0) [0|1677721] "h" Vector__XXX
