@@ -9,6 +9,7 @@ import LiveChart from "./components/LiveChart.jsx";
 import RecordBar from "./components/RecordBar.jsx";
 import CanPanel from "./components/CanPanel.jsx";
 import LogPanel from "./components/LogPanel.jsx";
+import RulCard from "./RulCard.jsx";
 
 export default function App() {
   const t = useTelemetry();
@@ -71,6 +72,7 @@ export default function App() {
           {tab === "obd" ? (
             <div className="pane" role="tabpanel">
               <RecordBar status={t.status} vehicle={vehicle} setVehicle={setVehicle} out={t.out} act={act} />
+              <RulCard frame={t.live} />
               <Tiles live={t.live} />
               <LiveChart history={t.history} live={t.live} />
             </div>

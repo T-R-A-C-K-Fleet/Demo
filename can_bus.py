@@ -16,7 +16,7 @@ Data sources for a signal, in this order:
 Everything here is SYNTHETIC. A real car's IDs and layouts are manufacturer-specific.
 """
 import csv, datetime, math, random, threading, time
-import can, cantools
+import can
 
 PERIODS = {"ENGINE_1": 0.02, "WHEELS_1": 0.02, "CHASSIS_1": 0.02,       # seconds between frames
            "THERMAL_1": 0.1, "POWER_1": 0.1, "BODY_1": 0.1, "TPMS_1": 1.0, "ODO_1": 1.0}

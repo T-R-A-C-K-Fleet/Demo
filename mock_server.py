@@ -10,14 +10,19 @@ import csv
 import io
 import math
 import time
+import pandas as pd
+from datetime import datetime, timezone
 from contextlib import asynccontextmanager
+from collections import defaultdict
 
 from fastapi import FastAPI, File, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel
+from rul import RULEstimator
 
 state = {"emulator": False, "recording": False, "can": False, "replay": False}
 dataset = None
 clients: set[asyncio.Queue] = set()
+estimators = defaultdict(RULEstimator)
 
 
 def publish(kind, payload):
@@ -36,7 +41,9 @@ def set_state(**kw):
 
 # ------------------------------------------------------------------ fake data
 def sample(t):
-    return {
+    frame = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "vehicle_id": "V01",
         "rpm": round(2500 + 1500 * math.sin(t / 3), 1),
         "speed": round(80 + 50 * math.sin(t / 5), 1),
         "coolant": round(min(112, 60 + (t % 120) / 2), 1),
@@ -47,6 +54,8 @@ def sample(t):
         "fuel": round(max(5, 80 - (t % 600) / 8), 1),
         "voltage": round(13.9 + 0.3 * math.sin(t), 2),
     }
+    frame["rul"] = estimators["V01"].update(frame)
+    return frame
 
 
 async def ticker():
@@ -220,3 +229,12 @@ async def ws(sock: WebSocket):
         pass
     finally:
         clients.discard(q)
+
+@app.websocket("/ws/telemetry")
+async def telemetry(ws: WebSocket):
+    await ws.accept()
+    df = pd.read_csv("telemetry_with_wear.csv")      # your simulator's CSV
+    for frame in df.drop(columns=["true_rul_s"], errors="ignore").to_dict("records"):
+        frame["rul"] = estimators[frame["vehicle_id"]].update(frame)   # <-- the only new line
+        await ws.send_json(frame)
+        await asyncio.sleep(0.05)                    # replay speed; 1.0 = real time

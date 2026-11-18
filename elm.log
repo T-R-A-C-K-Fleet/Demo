@@ -4519,3 +4519,1039 @@ ELM327 OBD-II adapter emulator v4.0.0 started at TCP/IP network port 35000.
 2026-10-10 11:11:49,501  root       terminate       DEBUG    Cannot close file descriptors.
 2026-10-10 11:11:49,501  root       set_defaults    DEBUG    Stopping ECU task "Default ECU Task module", ECU="7E0", method=stop()
 2026-10-10 11:11:49,501  root       terminate       DEBUG    Terminated.
+2026-11-18 21:12:32,691  root       run             INFO     
+
+ELM327 OBD-II adapter emulator v4.0.0 started at TCP/IP network port 35000.
+
+2026-11-18 21:12:32,704  root       accept_connection DEBUG    Waiting for connection at TCP/IP network port 35000.
+2026-11-18 21:12:38,715  root       accept_connection DEBUG    Connected by ('127.0.0.1', 62642)
+2026-11-18 21:12:38,715  root       run             DEBUG    Received 'ATZ'
+2026-11-18 21:12:38,716  root       handle_request  DEBUG    Handling: 'ATZ', header '7E0', ECU '7E0'
+2026-11-18 21:12:38,716  root       handle_request  DEBUG    Instantiating ECU task "Default ECU Task module" for ECU "7E0"
+2026-11-18 21:12:38,719  root       handle_request  DEBUG    Description: AT RESET, PID AT_RESET (ATZ)
+2026-11-18 21:12:38,719  root       reset           DEBUG    Resetting counters and sleeping for 0.5 seconds
+2026-11-18 21:12:39,221  root       <module>        DEBUG    Reset and sleep 0.5 seconds
+2026-11-18 21:12:39,221  root       handle_response DEBUG    Processing: '<writeln>\r\rELM327 v1.5</writeln>'
+2026-11-18 21:12:39,222  root       handle_response DEBUG    Write: '\r\rELM327 v1.5\r\r>'
+2026-11-18 21:12:39,717  root       run             DEBUG    Received 'ATE0'
+2026-11-18 21:12:39,717  root       handle_request  DEBUG    Handling: 'ATE0', header '7E0', ECU '7E0'
+2026-11-18 21:12:39,717  root       handle_request  DEBUG    Description: AT ECHO, PID AT_ECHO (ATE0)
+2026-11-18 21:12:39,718  root       <module>        DEBUG    set ECHO ON/OFF : False
+2026-11-18 21:12:39,718  root       handle_response DEBUG    Processing: '<writeln>OK</writeln>'
+2026-11-18 21:12:39,718  root       handle_response DEBUG    Write: 'OK\r\r>'
+2026-11-18 21:12:39,719  root       run             DEBUG    Received 'ATH1'
+2026-11-18 21:12:39,719  root       handle_request  DEBUG    Handling: 'ATH1', header '7E0', ECU '7E0'
+2026-11-18 21:12:39,719  root       handle_request  DEBUG    Description: AT HEADERS, PID AT_USE_HEADERS (ATH1)
+2026-11-18 21:12:39,720  root       <module>        DEBUG    set HEADERS ON/OFF : True
+2026-11-18 21:12:39,720  root       handle_response DEBUG    Processing: '<writeln>OK</writeln>'
+2026-11-18 21:12:39,720  root       handle_response DEBUG    Write: 'OK\r\r>'
+2026-11-18 21:12:39,721  root       run             DEBUG    Received 'ATL0'
+2026-11-18 21:12:39,721  root       handle_request  DEBUG    Handling: 'ATL0', header '7E0', ECU '7E0'
+2026-11-18 21:12:39,721  root       handle_request  DEBUG    Description: AT LINEFEEDS, PID AT_LINEFEEDS (ATL0)
+2026-11-18 21:12:39,721  root       <module>        DEBUG    set LINEFEEDS ON/OFF : False
+2026-11-18 21:12:39,721  root       handle_response DEBUG    Processing: '<writeln>OK</writeln>'
+2026-11-18 21:12:39,721  root       handle_response DEBUG    Write: 'OK\r\r>'
+2026-11-18 21:12:39,722  root       run             DEBUG    Received 'AT RV'
+2026-11-18 21:12:39,722  root       handle_request  DEBUG    Handling: 'ATRV', header '7E0', ECU '7E0'
+2026-11-18 21:12:39,722  root       handle_request  DEBUG    Description: AT read volt, PID AT_R_VOLT (ATRV)
+2026-11-18 21:12:39,722  root       <module>        DEBUG    Volt = 13.1
+2026-11-18 21:12:39,722  root       handle_response DEBUG    Processing: '<string>13.1</string><writeln>V</writeln>'
+2026-11-18 21:12:39,723  root       handle_response DEBUG    Write: '13.1V\r\r>'
+2026-11-18 21:12:39,723  root       run             DEBUG    Received 'ATSP0'
+2026-11-18 21:12:39,723  root       handle_request  DEBUG    Handling: 'ATSP0', header '7E0', ECU '7E0'
+2026-11-18 21:12:39,723  root       handle_request  DEBUG    Description: AT PROTO, PID AT_PROTO (ATSP0)
+2026-11-18 21:12:39,724  root       <module>        DEBUG    set PROTO 0
+2026-11-18 21:12:39,724  root       handle_response DEBUG    Processing: '<writeln>OK</writeln>'
+2026-11-18 21:12:39,724  root       handle_response DEBUG    Write: 'OK\r\r>'
+2026-11-18 21:12:40,724  root       run             DEBUG    Received '0100'
+2026-11-18 21:12:40,724  root       handle_request  DEBUG    Handling: '0100', header '7E0', ECU '7E0'
+2026-11-18 21:12:40,724  root       handle_request  DEBUG    Description: Supported PIDS_A [01-20], PID ELM_PIDS_A (0100)
+2026-11-18 21:12:40,724  root       handle_response DEBUG    Processing: '<string>SEARCHING...</string><exec>time.sleep(1.5)</exec><writeln></writeln><header>7E8</header><size>06</size><data>41 00 BE 3F A8 13</data>'
+2026-11-18 21:12:40,725  root       handle_response DEBUG    Write: 'SEARCHING...'
+2026-11-18 21:12:42,226  root       handle_response DEBUG    Evaluated command: time.sleep(1.5) -> None
+2026-11-18 21:12:42,227  root       handle_response DEBUG    Write: '\r7E8 06 41 00 BE 3F A8 13 \r\r>'
+2026-11-18 21:12:42,228  root       run             DEBUG    Received 'ATDPN'
+2026-11-18 21:12:42,228  root       handle_request  DEBUG    Handling: 'ATDPN', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,228  root       handle_request  DEBUG    Description: AT Display Protocol Number, PID AT_DESCRIBE_PROTO_N (ATDPN)
+2026-11-18 21:12:42,729  root       handle_response DEBUG    Processing: '<writeln>A6</writeln>'
+2026-11-18 21:12:42,729  root       handle_response DEBUG    Write: 'A6\r\r>'
+2026-11-18 21:12:42,730  root       run             DEBUG    Received '0100'
+2026-11-18 21:12:42,730  root       handle_request  DEBUG    Handling: '0100', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,731  root       handle_request  DEBUG    Description: Supported PIDS_A [01-20], PID ELM_PIDS_A (0100)
+2026-11-18 21:12:42,731  root       handle_response DEBUG    Processing: '<header>7E8</header><size>06</size><data>41 00 BE 3F A8 13</data>'
+2026-11-18 21:12:42,731  root       handle_response DEBUG    Write: '7E8 06 41 00 BE 3F A8 13 \r\r>'
+2026-11-18 21:12:42,732  root       run             DEBUG    Received '0120'
+2026-11-18 21:12:42,732  root       handle_request  DEBUG    Handling: '0120', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,732  root       handle_request  DEBUG    Description: Supported PIDS_B [21-40], PID ELM_PIDS_B (0120)
+2026-11-18 21:12:42,732  root       handle_response DEBUG    Processing: '<header>7E8</header><size>06</size><data>41 20 90 1F F0 15</data>'
+2026-11-18 21:12:42,733  root       handle_response DEBUG    Write: '7E8 06 41 20 90 1F F0 15 \r\r>'
+2026-11-18 21:12:42,733  root       run             DEBUG    Received '0140'
+2026-11-18 21:12:42,733  root       handle_request  DEBUG    Handling: '0140', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,734  root       handle_request  DEBUG    Description: Supported PIDS_C [41-60], PID ELM_PIDS_C (0140)
+2026-11-18 21:12:42,734  root       handle_response DEBUG    Processing: '<header>7E8</header><size>06</size><data>41 40 7A 1C 80 21</data>'
+2026-11-18 21:12:42,734  root       handle_response DEBUG    Write: '7E8 06 41 40 7A 1C 80 21 \r\r>'
+2026-11-18 21:12:42,734  root       run             DEBUG    Received '0600'
+2026-11-18 21:12:42,735  root       handle_request  DEBUG    Handling: '0600', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,735  root       handle_request  DEBUG    Description: MIDS_A, PID ELM_MIDS_A (0600)
+2026-11-18 21:12:42,735  root       handle_response DEBUG    Processing: '<pos_answer>C0 00 00 01</pos_answer>'
+2026-11-18 21:12:42,735  root       handle_response DEBUG    Write: '7E8 05 46 C0 00 00 01 \r\r>'
+2026-11-18 21:12:42,735  root       run             DEBUG    Received '0900'
+2026-11-18 21:12:42,736  root       handle_request  DEBUG    Handling: '0900', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,736  root       handle_request  DEBUG    Description: PIDS_9A, PID ELM_PIDS_9A (0900)
+2026-11-18 21:12:42,736  root       handle_response DEBUG    Processing: '<header>7E8</header><size>06</size><data>49 00 F5 60 00 00</data>'
+2026-11-18 21:12:42,736  root       handle_response DEBUG    Write: '7E8 06 49 00 F5 60 00 00 \r\r>'
+2026-11-18 21:12:42,738  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:42,738  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,738  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:42,738  root       handle_response DEBUG    Processing: '<pos_answer>18EC</pos_answer>'
+2026-11-18 21:12:42,739  root       handle_response DEBUG    Write: '7E8 04 41 0C 18 EC \r\r>'
+2026-11-18 21:12:42,739  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:42,740  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,740  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:42,740  root       handle_response DEBUG    Processing: '<pos_answer>14</pos_answer>'
+2026-11-18 21:12:42,740  root       handle_response DEBUG    Write: '7E8 03 41 0D 14 \r\r>'
+2026-11-18 21:12:42,740  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:42,741  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,741  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:42,741  root       handle_response DEBUG    Processing: '<pos_answer>52</pos_answer>'
+2026-11-18 21:12:42,741  root       handle_response DEBUG    Write: '7E8 03 41 05 52 \r\r>'
+2026-11-18 21:12:42,742  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:42,742  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,742  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:42,742  root       handle_response DEBUG    Processing: '<pos_answer>5D</pos_answer>'
+2026-11-18 21:12:42,742  root       handle_response DEBUG    Write: '7E8 03 41 04 5D \r\r>'
+2026-11-18 21:12:42,743  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:42,743  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,743  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:42,743  root       handle_response DEBUG    Processing: '<pos_answer>49</pos_answer>'
+2026-11-18 21:12:42,743  root       handle_response DEBUG    Write: '7E8 03 41 11 49 \r\r>'
+2026-11-18 21:12:42,744  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:42,744  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,744  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:42,744  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:42,744  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:42,745  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:42,745  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,745  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:42,745  root       handle_response DEBUG    Processing: '<pos_answer>0351</pos_answer>'
+2026-11-18 21:12:42,745  root       handle_response DEBUG    Write: '7E8 04 41 10 03 51 \r\r>'
+2026-11-18 21:12:42,746  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:42,746  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,747  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:42,748  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:42,748  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:42,748  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:42,749  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:42,749  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:42,749  root       handle_response DEBUG    Processing: '<pos_answer>369C</pos_answer>'
+2026-11-18 21:12:42,749  root       handle_response DEBUG    Write: '7E8 04 41 42 36 9C \r\r>'
+2026-11-18 21:12:43,739  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:43,739  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:43,740  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:43,740  root       handle_response DEBUG    Processing: '<pos_answer>1A2C</pos_answer>'
+2026-11-18 21:12:43,740  root       handle_response DEBUG    Write: '7E8 04 41 0C 1A 2C \r\r>'
+2026-11-18 21:12:43,741  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:43,741  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:43,741  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:43,741  root       handle_response DEBUG    Processing: '<pos_answer>16</pos_answer>'
+2026-11-18 21:12:43,741  root       handle_response DEBUG    Write: '7E8 03 41 0D 16 \r\r>'
+2026-11-18 21:12:43,742  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:43,742  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:43,742  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:43,742  root       handle_response DEBUG    Processing: '<pos_answer>50</pos_answer>'
+2026-11-18 21:12:43,742  root       handle_response DEBUG    Write: '7E8 03 41 05 50 \r\r>'
+2026-11-18 21:12:43,743  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:43,743  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:43,743  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:43,743  root       handle_response DEBUG    Processing: '<pos_answer>6C</pos_answer>'
+2026-11-18 21:12:43,743  root       handle_response DEBUG    Write: '7E8 03 41 04 6C \r\r>'
+2026-11-18 21:12:43,744  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:43,744  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:43,744  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:43,744  root       handle_response DEBUG    Processing: '<pos_answer>44</pos_answer>'
+2026-11-18 21:12:43,744  root       handle_response DEBUG    Write: '7E8 03 41 11 44 \r\r>'
+2026-11-18 21:12:43,745  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:43,745  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:43,745  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:43,745  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:43,745  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:43,746  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:43,746  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:43,746  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:43,746  root       handle_response DEBUG    Processing: '<pos_answer>03DB</pos_answer>'
+2026-11-18 21:12:43,747  root       handle_response DEBUG    Write: '7E8 04 41 10 03 DB \r\r>'
+2026-11-18 21:12:43,747  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:43,747  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:43,748  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:43,748  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:43,748  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:43,748  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:43,749  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:43,749  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:43,749  root       handle_response DEBUG    Processing: '<pos_answer>3674</pos_answer>'
+2026-11-18 21:12:43,749  root       handle_response DEBUG    Write: '7E8 04 41 42 36 74 \r\r>'
+2026-11-18 21:12:44,740  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:44,740  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:44,741  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:44,741  root       handle_response DEBUG    Processing: '<pos_answer>1DB0</pos_answer>'
+2026-11-18 21:12:44,741  root       handle_response DEBUG    Write: '7E8 04 41 0C 1D B0 \r\r>'
+2026-11-18 21:12:44,742  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:44,742  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:44,742  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:44,742  root       handle_response DEBUG    Processing: '<pos_answer>19</pos_answer>'
+2026-11-18 21:12:44,742  root       handle_response DEBUG    Write: '7E8 03 41 0D 19 \r\r>'
+2026-11-18 21:12:44,743  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:44,743  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:44,743  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:44,743  root       handle_response DEBUG    Processing: '<pos_answer>51</pos_answer>'
+2026-11-18 21:12:44,743  root       handle_response DEBUG    Write: '7E8 03 41 05 51 \r\r>'
+2026-11-18 21:12:44,744  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:44,744  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:44,744  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:44,744  root       handle_response DEBUG    Processing: '<pos_answer>98</pos_answer>'
+2026-11-18 21:12:44,744  root       handle_response DEBUG    Write: '7E8 03 41 04 98 \r\r>'
+2026-11-18 21:12:44,745  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:44,745  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:44,745  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:44,745  root       handle_response DEBUG    Processing: '<pos_answer>6B</pos_answer>'
+2026-11-18 21:12:44,746  root       handle_response DEBUG    Write: '7E8 03 41 11 6B \r\r>'
+2026-11-18 21:12:44,746  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:44,746  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:44,746  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:44,746  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:44,747  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:44,748  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:44,748  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:44,748  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:44,748  root       handle_response DEBUG    Processing: '<pos_answer>05B7</pos_answer>'
+2026-11-18 21:12:44,748  root       handle_response DEBUG    Write: '7E8 04 41 10 05 B7 \r\r>'
+2026-11-18 21:12:44,749  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:44,749  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:44,749  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:44,749  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:44,749  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:44,750  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:44,750  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:44,750  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:44,750  root       handle_response DEBUG    Processing: '<pos_answer>36BA</pos_answer>'
+2026-11-18 21:12:44,750  root       handle_response DEBUG    Write: '7E8 04 41 42 36 BA \r\r>'
+2026-11-18 21:12:45,740  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:45,741  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:45,741  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:45,741  root       handle_response DEBUG    Processing: '<pos_answer>1AC8</pos_answer>'
+2026-11-18 21:12:45,742  root       handle_response DEBUG    Write: '7E8 04 41 0C 1A C8 \r\r>'
+2026-11-18 21:12:45,742  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:45,742  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:45,743  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:45,743  root       handle_response DEBUG    Processing: '<pos_answer>1B</pos_answer>'
+2026-11-18 21:12:45,743  root       handle_response DEBUG    Write: '7E8 03 41 0D 1B \r\r>'
+2026-11-18 21:12:45,743  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:45,743  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:45,744  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:45,744  root       handle_response DEBUG    Processing: '<pos_answer>52</pos_answer>'
+2026-11-18 21:12:45,744  root       handle_response DEBUG    Write: '7E8 03 41 05 52 \r\r>'
+2026-11-18 21:12:45,744  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:45,744  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:45,745  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:45,745  root       handle_response DEBUG    Processing: '<pos_answer>78</pos_answer>'
+2026-11-18 21:12:45,745  root       handle_response DEBUG    Write: '7E8 03 41 04 78 \r\r>'
+2026-11-18 21:12:45,745  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:45,745  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:45,746  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:45,746  root       handle_response DEBUG    Processing: '<pos_answer>4F</pos_answer>'
+2026-11-18 21:12:45,746  root       handle_response DEBUG    Write: '7E8 03 41 11 4F \r\r>'
+2026-11-18 21:12:45,746  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:45,746  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:45,747  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:45,747  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:45,747  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:45,748  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:45,748  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:45,748  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:45,748  root       handle_response DEBUG    Processing: '<pos_answer>0449</pos_answer>'
+2026-11-18 21:12:45,748  root       handle_response DEBUG    Write: '7E8 04 41 10 04 49 \r\r>'
+2026-11-18 21:12:45,749  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:45,749  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:45,749  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:45,749  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:45,749  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:45,750  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:45,750  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:45,750  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:45,751  root       handle_response DEBUG    Processing: '<pos_answer>36D8</pos_answer>'
+2026-11-18 21:12:45,751  root       handle_response DEBUG    Write: '7E8 04 41 42 36 D8 \r\r>'
+2026-11-18 21:12:46,741  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:46,741  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:46,741  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:46,741  root       handle_response DEBUG    Processing: '<pos_answer>1B70</pos_answer>'
+2026-11-18 21:12:46,741  root       handle_response DEBUG    Write: '7E8 04 41 0C 1B 70 \r\r>'
+2026-11-18 21:12:46,742  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:46,742  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:46,742  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:46,742  root       handle_response DEBUG    Processing: '<pos_answer>1D</pos_answer>'
+2026-11-18 21:12:46,742  root       handle_response DEBUG    Write: '7E8 03 41 0D 1D \r\r>'
+2026-11-18 21:12:46,743  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:46,743  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:46,743  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:46,743  root       handle_response DEBUG    Processing: '<pos_answer>51</pos_answer>'
+2026-11-18 21:12:46,743  root       handle_response DEBUG    Write: '7E8 03 41 05 51 \r\r>'
+2026-11-18 21:12:46,744  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:46,744  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:46,744  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:46,744  root       handle_response DEBUG    Processing: '<pos_answer>70</pos_answer>'
+2026-11-18 21:12:46,744  root       handle_response DEBUG    Write: '7E8 03 41 04 70 \r\r>'
+2026-11-18 21:12:46,745  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:46,745  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:46,745  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:46,745  root       handle_response DEBUG    Processing: '<pos_answer>55</pos_answer>'
+2026-11-18 21:12:46,745  root       handle_response DEBUG    Write: '7E8 03 41 11 55 \r\r>'
+2026-11-18 21:12:46,746  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:46,746  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:46,746  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:46,746  root       handle_response DEBUG    Processing: '<pos_answer>49</pos_answer>'
+2026-11-18 21:12:46,747  root       handle_response DEBUG    Write: '7E8 03 41 0F 49 \r\r>'
+2026-11-18 21:12:46,747  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:46,747  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:46,747  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:46,747  root       handle_response DEBUG    Processing: '<pos_answer>0425</pos_answer>'
+2026-11-18 21:12:46,748  root       handle_response DEBUG    Write: '7E8 04 41 10 04 25 \r\r>'
+2026-11-18 21:12:46,748  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:46,748  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:46,749  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:46,749  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:46,749  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:46,749  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:46,750  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:46,750  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:46,750  root       handle_response DEBUG    Processing: '<pos_answer>36D8</pos_answer>'
+2026-11-18 21:12:46,750  root       handle_response DEBUG    Write: '7E8 04 41 42 36 D8 \r\r>'
+2026-11-18 21:12:47,741  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:47,741  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:47,741  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:47,742  root       handle_response DEBUG    Processing: '<pos_answer>1BDC</pos_answer>'
+2026-11-18 21:12:47,742  root       handle_response DEBUG    Write: '7E8 04 41 0C 1B DC \r\r>'
+2026-11-18 21:12:47,742  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:47,743  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:47,743  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:47,743  root       handle_response DEBUG    Processing: '<pos_answer>1E</pos_answer>'
+2026-11-18 21:12:47,743  root       handle_response DEBUG    Write: '7E8 03 41 0D 1E \r\r>'
+2026-11-18 21:12:47,744  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:47,744  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:47,744  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:47,744  root       handle_response DEBUG    Processing: '<pos_answer>52</pos_answer>'
+2026-11-18 21:12:47,744  root       handle_response DEBUG    Write: '7E8 03 41 05 52 \r\r>'
+2026-11-18 21:12:47,745  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:47,745  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:47,745  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:47,745  root       handle_response DEBUG    Processing: '<pos_answer>64</pos_answer>'
+2026-11-18 21:12:47,745  root       handle_response DEBUG    Write: '7E8 03 41 04 64 \r\r>'
+2026-11-18 21:12:47,746  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:47,746  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:47,746  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:47,746  root       handle_response DEBUG    Processing: '<pos_answer>49</pos_answer>'
+2026-11-18 21:12:47,747  root       handle_response DEBUG    Write: '7E8 03 41 11 49 \r\r>'
+2026-11-18 21:12:47,747  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:47,747  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:47,747  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:47,747  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:47,748  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:47,748  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:47,748  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:47,748  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:47,748  root       handle_response DEBUG    Processing: '<pos_answer>03D1</pos_answer>'
+2026-11-18 21:12:47,748  root       handle_response DEBUG    Write: '7E8 04 41 10 03 D1 \r\r>'
+2026-11-18 21:12:47,749  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:47,749  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:47,749  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:47,750  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:47,750  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:47,750  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:47,750  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:47,751  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:47,751  root       handle_response DEBUG    Processing: '<pos_answer>36EC</pos_answer>'
+2026-11-18 21:12:47,751  root       handle_response DEBUG    Write: '7E8 04 41 42 36 EC \r\r>'
+2026-11-18 21:12:48,742  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:48,742  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:48,742  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:48,742  root       handle_response DEBUG    Processing: '<pos_answer>1AA4</pos_answer>'
+2026-11-18 21:12:48,743  root       handle_response DEBUG    Write: '7E8 04 41 0C 1A A4 \r\r>'
+2026-11-18 21:12:48,743  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:48,744  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:48,744  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:48,744  root       handle_response DEBUG    Processing: '<pos_answer>1E</pos_answer>'
+2026-11-18 21:12:48,744  root       handle_response DEBUG    Write: '7E8 03 41 0D 1E \r\r>'
+2026-11-18 21:12:48,745  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:48,745  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:48,745  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:48,745  root       handle_response DEBUG    Processing: '<pos_answer>52</pos_answer>'
+2026-11-18 21:12:48,745  root       handle_response DEBUG    Write: '7E8 03 41 05 52 \r\r>'
+2026-11-18 21:12:48,746  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:48,746  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:48,746  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:48,746  root       handle_response DEBUG    Processing: '<pos_answer>45</pos_answer>'
+2026-11-18 21:12:48,746  root       handle_response DEBUG    Write: '7E8 03 41 04 45 \r\r>'
+2026-11-18 21:12:48,747  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:48,747  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:48,747  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:48,747  root       handle_response DEBUG    Processing: '<pos_answer>34</pos_answer>'
+2026-11-18 21:12:48,747  root       handle_response DEBUG    Write: '7E8 03 41 11 34 \r\r>'
+2026-11-18 21:12:48,748  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:48,748  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:48,748  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:48,748  root       handle_response DEBUG    Processing: '<pos_answer>47</pos_answer>'
+2026-11-18 21:12:48,748  root       handle_response DEBUG    Write: '7E8 03 41 0F 47 \r\r>'
+2026-11-18 21:12:48,749  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:48,749  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:48,749  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:48,749  root       handle_response DEBUG    Processing: '<pos_answer>02C9</pos_answer>'
+2026-11-18 21:12:48,749  root       handle_response DEBUG    Write: '7E8 04 41 10 02 C9 \r\r>'
+2026-11-18 21:12:48,750  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:48,750  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:48,751  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:48,751  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:48,751  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:48,752  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:48,752  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:48,752  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:48,752  root       handle_response DEBUG    Processing: '<pos_answer>3656</pos_answer>'
+2026-11-18 21:12:48,752  root       handle_response DEBUG    Write: '7E8 04 41 42 36 56 \r\r>'
+2026-11-18 21:12:49,742  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:49,742  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:49,742  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:49,742  root       handle_response DEBUG    Processing: '<pos_answer>1824</pos_answer>'
+2026-11-18 21:12:49,743  root       handle_response DEBUG    Write: '7E8 04 41 0C 18 24 \r\r>'
+2026-11-18 21:12:49,743  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:49,743  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:49,744  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:49,745  root       handle_response DEBUG    Processing: '<pos_answer>1D</pos_answer>'
+2026-11-18 21:12:49,745  root       handle_response DEBUG    Write: '7E8 03 41 0D 1D \r\r>'
+2026-11-18 21:12:49,745  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:49,746  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:49,746  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:49,746  root       handle_response DEBUG    Processing: '<pos_answer>52</pos_answer>'
+2026-11-18 21:12:49,746  root       handle_response DEBUG    Write: '7E8 03 41 05 52 \r\r>'
+2026-11-18 21:12:49,746  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:49,747  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:49,747  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:49,747  root       handle_response DEBUG    Processing: '<pos_answer>4B</pos_answer>'
+2026-11-18 21:12:49,747  root       handle_response DEBUG    Write: '7E8 03 41 04 4B \r\r>'
+2026-11-18 21:12:49,747  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:49,748  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:49,748  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:49,748  root       handle_response DEBUG    Processing: '<pos_answer>37</pos_answer>'
+2026-11-18 21:12:49,748  root       handle_response DEBUG    Write: '7E8 03 41 11 37 \r\r>'
+2026-11-18 21:12:49,748  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:49,748  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:49,749  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:49,749  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:49,749  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:49,749  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:49,749  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:49,749  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:49,750  root       handle_response DEBUG    Processing: '<pos_answer>02C0</pos_answer>'
+2026-11-18 21:12:49,750  root       handle_response DEBUG    Write: '7E8 04 41 10 02 C0 \r\r>'
+2026-11-18 21:12:49,750  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:49,752  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:49,752  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:49,752  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:49,752  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:49,753  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:49,753  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:49,753  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:49,753  root       handle_response DEBUG    Processing: '<pos_answer>3692</pos_answer>'
+2026-11-18 21:12:49,753  root       handle_response DEBUG    Write: '7E8 04 41 42 36 92 \r\r>'
+2026-11-18 21:12:50,742  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:50,743  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:50,743  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:50,743  root       handle_response DEBUG    Processing: '<pos_answer>21D8</pos_answer>'
+2026-11-18 21:12:50,743  root       handle_response DEBUG    Write: '7E8 04 41 0C 21 D8 \r\r>'
+2026-11-18 21:12:50,744  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:50,744  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:50,744  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:50,744  root       handle_response DEBUG    Processing: '<pos_answer>21</pos_answer>'
+2026-11-18 21:12:50,744  root       handle_response DEBUG    Write: '7E8 03 41 0D 21 \r\r>'
+2026-11-18 21:12:50,745  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:50,745  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:50,745  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:50,745  root       handle_response DEBUG    Processing: '<pos_answer>53</pos_answer>'
+2026-11-18 21:12:50,745  root       handle_response DEBUG    Write: '7E8 03 41 05 53 \r\r>'
+2026-11-18 21:12:50,746  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:50,746  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:50,746  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:50,746  root       handle_response DEBUG    Processing: '<pos_answer>9C</pos_answer>'
+2026-11-18 21:12:50,746  root       handle_response DEBUG    Write: '7E8 03 41 04 9C \r\r>'
+2026-11-18 21:12:50,747  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:50,747  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:50,747  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:50,747  root       handle_response DEBUG    Processing: '<pos_answer>71</pos_answer>'
+2026-11-18 21:12:50,747  root       handle_response DEBUG    Write: '7E8 03 41 11 71 \r\r>'
+2026-11-18 21:12:50,747  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:50,748  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:50,748  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:50,748  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:50,748  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:50,748  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:50,748  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:50,748  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:50,749  root       handle_response DEBUG    Processing: '<pos_answer>0686</pos_answer>'
+2026-11-18 21:12:50,749  root       handle_response DEBUG    Write: '7E8 04 41 10 06 86 \r\r>'
+2026-11-18 21:12:50,749  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:50,749  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:50,750  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:50,750  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:50,750  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:50,751  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:50,751  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:50,751  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:50,751  root       handle_response DEBUG    Processing: '<pos_answer>36A6</pos_answer>'
+2026-11-18 21:12:50,751  root       handle_response DEBUG    Write: '7E8 04 41 42 36 A6 \r\r>'
+2026-11-18 21:12:51,743  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:51,743  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:51,743  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:51,743  root       handle_response DEBUG    Processing: '<pos_answer>1A58</pos_answer>'
+2026-11-18 21:12:51,744  root       handle_response DEBUG    Write: '7E8 04 41 0C 1A 58 \r\r>'
+2026-11-18 21:12:51,744  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:51,744  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:51,745  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:51,745  root       handle_response DEBUG    Processing: '<pos_answer>21</pos_answer>'
+2026-11-18 21:12:51,745  root       handle_response DEBUG    Write: '7E8 03 41 0D 21 \r\r>'
+2026-11-18 21:12:51,747  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:51,747  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:51,747  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:51,747  root       handle_response DEBUG    Processing: '<pos_answer>53</pos_answer>'
+2026-11-18 21:12:51,747  root       handle_response DEBUG    Write: '7E8 03 41 05 53 \r\r>'
+2026-11-18 21:12:51,748  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:51,748  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:51,748  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:51,748  root       handle_response DEBUG    Processing: '<pos_answer>4A</pos_answer>'
+2026-11-18 21:12:51,748  root       handle_response DEBUG    Write: '7E8 03 41 04 4A \r\r>'
+2026-11-18 21:12:51,749  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:51,749  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:51,749  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:51,749  root       handle_response DEBUG    Processing: '<pos_answer>3A</pos_answer>'
+2026-11-18 21:12:51,749  root       handle_response DEBUG    Write: '7E8 03 41 11 3A \r\r>'
+2026-11-18 21:12:51,750  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:51,750  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:51,750  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:51,750  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:51,751  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:51,751  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:51,751  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:51,751  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:51,752  root       handle_response DEBUG    Processing: '<pos_answer>02EC</pos_answer>'
+2026-11-18 21:12:51,752  root       handle_response DEBUG    Write: '7E8 04 41 10 02 EC \r\r>'
+2026-11-18 21:12:51,752  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:51,752  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:51,753  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:51,753  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:51,753  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:51,753  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:51,754  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:51,754  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:51,754  root       handle_response DEBUG    Processing: '<pos_answer>36C4</pos_answer>'
+2026-11-18 21:12:51,754  root       handle_response DEBUG    Write: '7E8 04 41 42 36 C4 \r\r>'
+2026-11-18 21:12:52,744  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:52,744  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:52,744  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:52,744  root       handle_response DEBUG    Processing: '<pos_answer>2190</pos_answer>'
+2026-11-18 21:12:52,745  root       handle_response DEBUG    Write: '7E8 04 41 0C 21 90 \r\r>'
+2026-11-18 21:12:52,745  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:52,746  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:52,746  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:52,746  root       handle_response DEBUG    Processing: '<pos_answer>24</pos_answer>'
+2026-11-18 21:12:52,746  root       handle_response DEBUG    Write: '7E8 03 41 0D 24 \r\r>'
+2026-11-18 21:12:52,746  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:52,747  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:52,747  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:52,747  root       handle_response DEBUG    Processing: '<pos_answer>54</pos_answer>'
+2026-11-18 21:12:52,747  root       handle_response DEBUG    Write: '7E8 03 41 05 54 \r\r>'
+2026-11-18 21:12:52,748  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:52,748  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:52,748  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:52,748  root       handle_response DEBUG    Processing: '<pos_answer>89</pos_answer>'
+2026-11-18 21:12:52,748  root       handle_response DEBUG    Write: '7E8 03 41 04 89 \r\r>'
+2026-11-18 21:12:52,749  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:52,749  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:52,749  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:52,749  root       handle_response DEBUG    Processing: '<pos_answer>69</pos_answer>'
+2026-11-18 21:12:52,750  root       handle_response DEBUG    Write: '7E8 03 41 11 69 \r\r>'
+2026-11-18 21:12:52,750  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:52,750  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:52,750  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:52,751  root       handle_response DEBUG    Processing: '<pos_answer>49</pos_answer>'
+2026-11-18 21:12:52,751  root       handle_response DEBUG    Write: '7E8 03 41 0F 49 \r\r>'
+2026-11-18 21:12:52,751  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:52,751  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:52,751  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:52,751  root       handle_response DEBUG    Processing: '<pos_answer>05CD</pos_answer>'
+2026-11-18 21:12:52,752  root       handle_response DEBUG    Write: '7E8 04 41 10 05 CD \r\r>'
+2026-11-18 21:12:52,752  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:52,752  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:52,753  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:52,753  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:52,753  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:52,753  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:52,754  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:52,754  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:52,754  root       handle_response DEBUG    Processing: '<pos_answer>370A</pos_answer>'
+2026-11-18 21:12:52,754  root       handle_response DEBUG    Write: '7E8 04 41 42 37 0A \r\r>'
+2026-11-18 21:12:53,745  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:53,745  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:53,745  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:53,745  root       handle_response DEBUG    Processing: '<pos_answer>2100</pos_answer>'
+2026-11-18 21:12:53,745  root       handle_response DEBUG    Write: '7E8 04 41 0C 21 00 \r\r>'
+2026-11-18 21:12:53,746  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:53,746  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:53,746  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:53,746  root       handle_response DEBUG    Processing: '<pos_answer>26</pos_answer>'
+2026-11-18 21:12:53,747  root       handle_response DEBUG    Write: '7E8 03 41 0D 26 \r\r>'
+2026-11-18 21:12:53,747  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:53,747  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:53,747  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:53,747  root       handle_response DEBUG    Processing: '<pos_answer>52</pos_answer>'
+2026-11-18 21:12:53,748  root       handle_response DEBUG    Write: '7E8 03 41 05 52 \r\r>'
+2026-11-18 21:12:53,748  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:53,748  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:53,748  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:53,749  root       handle_response DEBUG    Processing: '<pos_answer>84</pos_answer>'
+2026-11-18 21:12:53,749  root       handle_response DEBUG    Write: '7E8 03 41 04 84 \r\r>'
+2026-11-18 21:12:53,749  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:53,750  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:53,750  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:53,750  root       handle_response DEBUG    Processing: '<pos_answer>5E</pos_answer>'
+2026-11-18 21:12:53,750  root       handle_response DEBUG    Write: '7E8 03 41 11 5E \r\r>'
+2026-11-18 21:12:53,751  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:53,751  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:53,751  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:53,751  root       handle_response DEBUG    Processing: '<pos_answer>47</pos_answer>'
+2026-11-18 21:12:53,751  root       handle_response DEBUG    Write: '7E8 03 41 0F 47 \r\r>'
+2026-11-18 21:12:53,752  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:53,752  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:53,752  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:53,752  root       handle_response DEBUG    Processing: '<pos_answer>0589</pos_answer>'
+2026-11-18 21:12:53,752  root       handle_response DEBUG    Write: '7E8 04 41 10 05 89 \r\r>'
+2026-11-18 21:12:53,753  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:53,753  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:53,754  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:53,754  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:53,754  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:53,754  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:53,755  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:53,755  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:53,755  root       handle_response DEBUG    Processing: '<pos_answer>36C4</pos_answer>'
+2026-11-18 21:12:53,755  root       handle_response DEBUG    Write: '7E8 04 41 42 36 C4 \r\r>'
+2026-11-18 21:12:54,745  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:54,745  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:54,745  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:54,745  root       handle_response DEBUG    Processing: '<pos_answer>27CC</pos_answer>'
+2026-11-18 21:12:54,745  root       handle_response DEBUG    Write: '7E8 04 41 0C 27 CC \r\r>'
+2026-11-18 21:12:54,746  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:54,746  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:54,746  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:54,746  root       handle_response DEBUG    Processing: '<pos_answer>2A</pos_answer>'
+2026-11-18 21:12:54,747  root       handle_response DEBUG    Write: '7E8 03 41 0D 2A \r\r>'
+2026-11-18 21:12:54,747  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:54,747  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:54,748  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:54,748  root       handle_response DEBUG    Processing: '<pos_answer>53</pos_answer>'
+2026-11-18 21:12:54,748  root       handle_response DEBUG    Write: '7E8 03 41 05 53 \r\r>'
+2026-11-18 21:12:54,748  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:54,748  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:54,748  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:54,748  root       handle_response DEBUG    Processing: '<pos_answer>B9</pos_answer>'
+2026-11-18 21:12:54,749  root       handle_response DEBUG    Write: '7E8 03 41 04 B9 \r\r>'
+2026-11-18 21:12:54,749  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:54,749  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:54,749  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:54,750  root       handle_response DEBUG    Processing: '<pos_answer>8A</pos_answer>'
+2026-11-18 21:12:54,750  root       handle_response DEBUG    Write: '7E8 03 41 11 8A \r\r>'
+2026-11-18 21:12:54,750  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:54,751  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:54,751  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:54,751  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:54,751  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:54,751  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:54,752  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:54,752  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:54,752  root       handle_response DEBUG    Processing: '<pos_answer>08D1</pos_answer>'
+2026-11-18 21:12:54,752  root       handle_response DEBUG    Write: '7E8 04 41 10 08 D1 \r\r>'
+2026-11-18 21:12:54,752  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:54,753  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:54,753  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:54,753  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:54,753  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:54,754  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:54,754  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:54,754  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:54,754  root       handle_response DEBUG    Processing: '<pos_answer>35D4</pos_answer>'
+2026-11-18 21:12:54,754  root       handle_response DEBUG    Write: '7E8 04 41 42 35 D4 \r\r>'
+2026-11-18 21:12:55,745  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:55,745  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:55,745  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:55,745  root       handle_response DEBUG    Processing: '<pos_answer>1E70</pos_answer>'
+2026-11-18 21:12:55,746  root       handle_response DEBUG    Write: '7E8 04 41 0C 1E 70 \r\r>'
+2026-11-18 21:12:55,746  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:55,746  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:55,747  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:55,747  root       handle_response DEBUG    Processing: '<pos_answer>29</pos_answer>'
+2026-11-18 21:12:55,747  root       handle_response DEBUG    Write: '7E8 03 41 0D 29 \r\r>'
+2026-11-18 21:12:55,747  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:55,748  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:55,748  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:55,748  root       handle_response DEBUG    Processing: '<pos_answer>54</pos_answer>'
+2026-11-18 21:12:55,748  root       handle_response DEBUG    Write: '7E8 03 41 05 54 \r\r>'
+2026-11-18 21:12:55,749  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:55,749  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:55,749  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:55,749  root       handle_response DEBUG    Processing: '<pos_answer>4F</pos_answer>'
+2026-11-18 21:12:55,749  root       handle_response DEBUG    Write: '7E8 03 41 04 4F \r\r>'
+2026-11-18 21:12:55,749  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:55,750  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:55,750  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:55,750  root       handle_response DEBUG    Processing: '<pos_answer>37</pos_answer>'
+2026-11-18 21:12:55,750  root       handle_response DEBUG    Write: '7E8 03 41 11 37 \r\r>'
+2026-11-18 21:12:55,751  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:55,751  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:55,751  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:55,751  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:55,751  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:55,752  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:55,752  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:55,752  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:55,752  root       handle_response DEBUG    Processing: '<pos_answer>0367</pos_answer>'
+2026-11-18 21:12:55,752  root       handle_response DEBUG    Write: '7E8 04 41 10 03 67 \r\r>'
+2026-11-18 21:12:55,753  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:55,753  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:55,753  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:55,753  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:55,754  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:55,754  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:55,754  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:55,755  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:55,755  root       handle_response DEBUG    Processing: '<pos_answer>364C</pos_answer>'
+2026-11-18 21:12:55,755  root       handle_response DEBUG    Write: '7E8 04 41 42 36 4C \r\r>'
+2026-11-18 21:12:56,745  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:56,745  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:56,745  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:56,745  root       handle_response DEBUG    Processing: '<pos_answer>23FC</pos_answer>'
+2026-11-18 21:12:56,746  root       handle_response DEBUG    Write: '7E8 04 41 0C 23 FC \r\r>'
+2026-11-18 21:12:56,746  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:56,747  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:56,747  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:56,747  root       handle_response DEBUG    Processing: '<pos_answer>2C</pos_answer>'
+2026-11-18 21:12:56,747  root       handle_response DEBUG    Write: '7E8 03 41 0D 2C \r\r>'
+2026-11-18 21:12:56,747  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:56,748  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:56,748  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:56,748  root       handle_response DEBUG    Processing: '<pos_answer>54</pos_answer>'
+2026-11-18 21:12:56,748  root       handle_response DEBUG    Write: '7E8 03 41 05 54 \r\r>'
+2026-11-18 21:12:56,748  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:56,748  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:56,749  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:56,749  root       handle_response DEBUG    Processing: '<pos_answer>8C</pos_answer>'
+2026-11-18 21:12:56,749  root       handle_response DEBUG    Write: '7E8 03 41 04 8C \r\r>'
+2026-11-18 21:12:56,749  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:56,749  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:56,750  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:56,750  root       handle_response DEBUG    Processing: '<pos_answer>57</pos_answer>'
+2026-11-18 21:12:56,750  root       handle_response DEBUG    Write: '7E8 03 41 11 57 \r\r>'
+2026-11-18 21:12:56,750  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:56,751  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:56,751  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:56,751  root       handle_response DEBUG    Processing: '<pos_answer>47</pos_answer>'
+2026-11-18 21:12:56,751  root       handle_response DEBUG    Write: '7E8 03 41 0F 47 \r\r>'
+2026-11-18 21:12:56,752  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:56,752  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:56,752  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:56,752  root       handle_response DEBUG    Processing: '<pos_answer>0643</pos_answer>'
+2026-11-18 21:12:56,752  root       handle_response DEBUG    Write: '7E8 04 41 10 06 43 \r\r>'
+2026-11-18 21:12:56,753  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:56,753  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:56,753  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:56,753  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:56,753  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:56,754  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:56,754  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:56,754  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:56,754  root       handle_response DEBUG    Processing: '<pos_answer>36E2</pos_answer>'
+2026-11-18 21:12:56,754  root       handle_response DEBUG    Write: '7E8 04 41 42 36 E2 \r\r>'
+2026-11-18 21:12:57,746  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:57,746  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:57,746  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:57,746  root       handle_response DEBUG    Processing: '<pos_answer>1F64</pos_answer>'
+2026-11-18 21:12:57,747  root       handle_response DEBUG    Write: '7E8 04 41 0C 1F 64 \r\r>'
+2026-11-18 21:12:57,747  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:57,748  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:57,748  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:57,748  root       handle_response DEBUG    Processing: '<pos_answer>2B</pos_answer>'
+2026-11-18 21:12:57,748  root       handle_response DEBUG    Write: '7E8 03 41 0D 2B \r\r>'
+2026-11-18 21:12:57,748  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:57,748  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:57,749  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:57,749  root       handle_response DEBUG    Processing: '<pos_answer>52</pos_answer>'
+2026-11-18 21:12:57,749  root       handle_response DEBUG    Write: '7E8 03 41 05 52 \r\r>'
+2026-11-18 21:12:57,750  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:57,750  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:57,750  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:57,750  root       handle_response DEBUG    Processing: '<pos_answer>5A</pos_answer>'
+2026-11-18 21:12:57,750  root       handle_response DEBUG    Write: '7E8 03 41 04 5A \r\r>'
+2026-11-18 21:12:57,751  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:57,751  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:57,752  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:57,752  root       handle_response DEBUG    Processing: '<pos_answer>38</pos_answer>'
+2026-11-18 21:12:57,752  root       handle_response DEBUG    Write: '7E8 03 41 11 38 \r\r>'
+2026-11-18 21:12:57,753  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:57,753  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:57,753  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:57,753  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:57,753  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:57,754  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:57,754  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:57,754  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:57,754  root       handle_response DEBUG    Processing: '<pos_answer>03D8</pos_answer>'
+2026-11-18 21:12:57,754  root       handle_response DEBUG    Write: '7E8 04 41 10 03 D8 \r\r>'
+2026-11-18 21:12:57,755  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:57,755  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:57,756  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:57,756  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:57,756  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:57,756  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:57,757  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:57,757  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:57,757  root       handle_response DEBUG    Processing: '<pos_answer>3656</pos_answer>'
+2026-11-18 21:12:57,757  root       handle_response DEBUG    Write: '7E8 04 41 42 36 56 \r\r>'
+2026-11-18 21:12:58,745  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:58,746  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:58,746  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:58,746  root       handle_response DEBUG    Processing: '<pos_answer>1D8C</pos_answer>'
+2026-11-18 21:12:58,746  root       handle_response DEBUG    Write: '7E8 04 41 0C 1D 8C \r\r>'
+2026-11-18 21:12:58,747  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:58,747  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:58,748  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:58,748  root       handle_response DEBUG    Processing: '<pos_answer>2A</pos_answer>'
+2026-11-18 21:12:58,748  root       handle_response DEBUG    Write: '7E8 03 41 0D 2A \r\r>'
+2026-11-18 21:12:58,749  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:58,749  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:58,749  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:58,749  root       handle_response DEBUG    Processing: '<pos_answer>55</pos_answer>'
+2026-11-18 21:12:58,749  root       handle_response DEBUG    Write: '7E8 03 41 05 55 \r\r>'
+2026-11-18 21:12:58,750  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:58,750  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:58,750  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:58,750  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:58,750  root       handle_response DEBUG    Write: '7E8 03 41 04 48 \r\r>'
+2026-11-18 21:12:58,751  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:58,751  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:58,752  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:58,752  root       handle_response DEBUG    Processing: '<pos_answer>3C</pos_answer>'
+2026-11-18 21:12:58,752  root       handle_response DEBUG    Write: '7E8 03 41 11 3C \r\r>'
+2026-11-18 21:12:58,753  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:58,753  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:58,753  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:58,753  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:58,753  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:58,754  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:58,754  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:58,754  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:58,754  root       handle_response DEBUG    Processing: '<pos_answer>031C</pos_answer>'
+2026-11-18 21:12:58,755  root       handle_response DEBUG    Write: '7E8 04 41 10 03 1C \r\r>'
+2026-11-18 21:12:58,755  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:58,756  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:58,756  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:58,756  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:58,756  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:58,757  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:58,757  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:58,757  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:58,758  root       handle_response DEBUG    Processing: '<pos_answer>3688</pos_answer>'
+2026-11-18 21:12:58,758  root       handle_response DEBUG    Write: '7E8 04 41 42 36 88 \r\r>'
+2026-11-18 21:12:59,747  root       run             DEBUG    Received '010C'
+2026-11-18 21:12:59,747  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:12:59,747  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:12:59,748  root       handle_response DEBUG    Processing: '<pos_answer>2054</pos_answer>'
+2026-11-18 21:12:59,748  root       handle_response DEBUG    Write: '7E8 04 41 0C 20 54 \r\r>'
+2026-11-18 21:12:59,749  root       run             DEBUG    Received '010D'
+2026-11-18 21:12:59,749  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:12:59,749  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:12:59,749  root       handle_response DEBUG    Processing: '<pos_answer>2B</pos_answer>'
+2026-11-18 21:12:59,749  root       handle_response DEBUG    Write: '7E8 03 41 0D 2B \r\r>'
+2026-11-18 21:12:59,750  root       run             DEBUG    Received '0105'
+2026-11-18 21:12:59,750  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:12:59,750  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:12:59,750  root       handle_response DEBUG    Processing: '<pos_answer>54</pos_answer>'
+2026-11-18 21:12:59,750  root       handle_response DEBUG    Write: '7E8 03 41 05 54 \r\r>'
+2026-11-18 21:12:59,751  root       run             DEBUG    Received '0104'
+2026-11-18 21:12:59,751  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:12:59,751  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:12:59,751  root       handle_response DEBUG    Processing: '<pos_answer>68</pos_answer>'
+2026-11-18 21:12:59,751  root       handle_response DEBUG    Write: '7E8 03 41 04 68 \r\r>'
+2026-11-18 21:12:59,752  root       run             DEBUG    Received '0111'
+2026-11-18 21:12:59,752  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:12:59,752  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:12:59,752  root       handle_response DEBUG    Processing: '<pos_answer>3D</pos_answer>'
+2026-11-18 21:12:59,752  root       handle_response DEBUG    Write: '7E8 03 41 11 3D \r\r>'
+2026-11-18 21:12:59,753  root       run             DEBUG    Received '010F'
+2026-11-18 21:12:59,753  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:12:59,753  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:12:59,753  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:12:59,753  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:12:59,754  root       run             DEBUG    Received '0110'
+2026-11-18 21:12:59,754  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:12:59,754  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:12:59,754  root       handle_response DEBUG    Processing: '<pos_answer>0470</pos_answer>'
+2026-11-18 21:12:59,755  root       handle_response DEBUG    Write: '7E8 04 41 10 04 70 \r\r>'
+2026-11-18 21:12:59,755  root       run             DEBUG    Received '012F'
+2026-11-18 21:12:59,755  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:12:59,756  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:12:59,756  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:12:59,756  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:12:59,757  root       run             DEBUG    Received '0142'
+2026-11-18 21:12:59,757  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:12:59,757  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:12:59,757  root       handle_response DEBUG    Processing: '<pos_answer>36B0</pos_answer>'
+2026-11-18 21:12:59,757  root       handle_response DEBUG    Write: '7E8 04 41 42 36 B0 \r\r>'
+2026-11-18 21:13:00,747  root       run             DEBUG    Received '010C'
+2026-11-18 21:13:00,747  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:13:00,747  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:13:00,747  root       handle_response DEBUG    Processing: '<pos_answer>214C</pos_answer>'
+2026-11-18 21:13:00,747  root       handle_response DEBUG    Write: '7E8 04 41 0C 21 4C \r\r>'
+2026-11-18 21:13:00,748  root       run             DEBUG    Received '010D'
+2026-11-18 21:13:00,748  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:13:00,749  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:13:00,749  root       handle_response DEBUG    Processing: '<pos_answer>2C</pos_answer>'
+2026-11-18 21:13:00,749  root       handle_response DEBUG    Write: '7E8 03 41 0D 2C \r\r>'
+2026-11-18 21:13:00,749  root       run             DEBUG    Received '0105'
+2026-11-18 21:13:00,750  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:13:00,750  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:13:00,750  root       handle_response DEBUG    Processing: '<pos_answer>54</pos_answer>'
+2026-11-18 21:13:00,750  root       handle_response DEBUG    Write: '7E8 03 41 05 54 \r\r>'
+2026-11-18 21:13:00,751  root       run             DEBUG    Received '0104'
+2026-11-18 21:13:00,751  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:13:00,751  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:13:00,751  root       handle_response DEBUG    Processing: '<pos_answer>65</pos_answer>'
+2026-11-18 21:13:00,751  root       handle_response DEBUG    Write: '7E8 03 41 04 65 \r\r>'
+2026-11-18 21:13:00,752  root       run             DEBUG    Received '0111'
+2026-11-18 21:13:00,752  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:13:00,752  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:13:00,753  root       handle_response DEBUG    Processing: '<pos_answer>45</pos_answer>'
+2026-11-18 21:13:00,753  root       handle_response DEBUG    Write: '7E8 03 41 11 45 \r\r>'
+2026-11-18 21:13:00,753  root       run             DEBUG    Received '010F'
+2026-11-18 21:13:00,754  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:13:00,754  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:13:00,754  root       handle_response DEBUG    Processing: '<pos_answer>47</pos_answer>'
+2026-11-18 21:13:00,754  root       handle_response DEBUG    Write: '7E8 03 41 0F 47 \r\r>'
+2026-11-18 21:13:00,755  root       run             DEBUG    Received '0110'
+2026-11-18 21:13:00,755  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:13:00,755  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:13:00,755  root       handle_response DEBUG    Processing: '<pos_answer>0472</pos_answer>'
+2026-11-18 21:13:00,755  root       handle_response DEBUG    Write: '7E8 04 41 10 04 72 \r\r>'
+2026-11-18 21:13:00,756  root       run             DEBUG    Received '012F'
+2026-11-18 21:13:00,756  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:13:00,756  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:13:00,756  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:13:00,756  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:13:00,757  root       run             DEBUG    Received '0142'
+2026-11-18 21:13:00,757  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:13:00,757  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:13:00,758  root       handle_response DEBUG    Processing: '<pos_answer>367E</pos_answer>'
+2026-11-18 21:13:00,758  root       handle_response DEBUG    Write: '7E8 04 41 42 36 7E \r\r>'
+2026-11-18 21:13:01,747  root       run             DEBUG    Received '010C'
+2026-11-18 21:13:01,747  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:13:01,747  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:13:01,747  root       handle_response DEBUG    Processing: '<pos_answer>2314</pos_answer>'
+2026-11-18 21:13:01,748  root       handle_response DEBUG    Write: '7E8 04 41 0C 23 14 \r\r>'
+2026-11-18 21:13:01,748  root       run             DEBUG    Received '010D'
+2026-11-18 21:13:01,749  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:13:01,749  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:13:01,749  root       handle_response DEBUG    Processing: '<pos_answer>2D</pos_answer>'
+2026-11-18 21:13:01,749  root       handle_response DEBUG    Write: '7E8 03 41 0D 2D \r\r>'
+2026-11-18 21:13:01,750  root       run             DEBUG    Received '0105'
+2026-11-18 21:13:01,750  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:13:01,750  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:13:01,750  root       handle_response DEBUG    Processing: '<pos_answer>54</pos_answer>'
+2026-11-18 21:13:01,750  root       handle_response DEBUG    Write: '7E8 03 41 05 54 \r\r>'
+2026-11-18 21:13:01,750  root       run             DEBUG    Received '0104'
+2026-11-18 21:13:01,751  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:13:01,751  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:13:01,751  root       handle_response DEBUG    Processing: '<pos_answer>70</pos_answer>'
+2026-11-18 21:13:01,751  root       handle_response DEBUG    Write: '7E8 03 41 04 70 \r\r>'
+2026-11-18 21:13:01,752  root       run             DEBUG    Received '0111'
+2026-11-18 21:13:01,752  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:13:01,752  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:13:01,752  root       handle_response DEBUG    Processing: '<pos_answer>4A</pos_answer>'
+2026-11-18 21:13:01,752  root       handle_response DEBUG    Write: '7E8 03 41 11 4A \r\r>'
+2026-11-18 21:13:01,753  root       run             DEBUG    Received '010F'
+2026-11-18 21:13:01,753  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:13:01,753  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:13:01,753  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:13:01,753  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:13:01,754  root       run             DEBUG    Received '0110'
+2026-11-18 21:13:01,754  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:13:01,754  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:13:01,754  root       handle_response DEBUG    Processing: '<pos_answer>0512</pos_answer>'
+2026-11-18 21:13:01,754  root       handle_response DEBUG    Write: '7E8 04 41 10 05 12 \r\r>'
+2026-11-18 21:13:01,755  root       run             DEBUG    Received '012F'
+2026-11-18 21:13:01,755  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:13:01,756  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:13:01,756  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:13:01,756  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:13:01,756  root       run             DEBUG    Received '0142'
+2026-11-18 21:13:01,757  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:13:01,757  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:13:01,757  root       handle_response DEBUG    Processing: '<pos_answer>3692</pos_answer>'
+2026-11-18 21:13:01,757  root       handle_response DEBUG    Write: '7E8 04 41 42 36 92 \r\r>'
+2026-11-18 21:13:02,747  root       run             DEBUG    Received '010C'
+2026-11-18 21:13:02,747  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:13:02,747  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:13:02,747  root       handle_response DEBUG    Processing: '<pos_answer>2180</pos_answer>'
+2026-11-18 21:13:02,748  root       handle_response DEBUG    Write: '7E8 04 41 0C 21 80 \r\r>'
+2026-11-18 21:13:02,748  root       run             DEBUG    Received '010D'
+2026-11-18 21:13:02,749  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:13:02,749  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:13:02,749  root       handle_response DEBUG    Processing: '<pos_answer>2D</pos_answer>'
+2026-11-18 21:13:02,749  root       handle_response DEBUG    Write: '7E8 03 41 0D 2D \r\r>'
+2026-11-18 21:13:02,749  root       run             DEBUG    Received '0105'
+2026-11-18 21:13:02,750  root       handle_request  DEBUG    Handling: '0105', header '7E0', ECU '7E0'
+2026-11-18 21:13:02,750  root       handle_request  DEBUG    Description: Engine Coolant Temperature, PID COOLANT_TEMP (0105)
+2026-11-18 21:13:02,750  root       handle_response DEBUG    Processing: '<pos_answer>54</pos_answer>'
+2026-11-18 21:13:02,750  root       handle_response DEBUG    Write: '7E8 03 41 05 54 \r\r>'
+2026-11-18 21:13:02,750  root       run             DEBUG    Received '0104'
+2026-11-18 21:13:02,750  root       handle_request  DEBUG    Handling: '0104', header '7E0', ECU '7E0'
+2026-11-18 21:13:02,751  root       handle_request  DEBUG    Description: Calculated Engine Load, PID ENGINE_LOAD (0104)
+2026-11-18 21:13:02,751  root       handle_response DEBUG    Processing: '<pos_answer>67</pos_answer>'
+2026-11-18 21:13:02,751  root       handle_response DEBUG    Write: '7E8 03 41 04 67 \r\r>'
+2026-11-18 21:13:02,752  root       run             DEBUG    Received '0111'
+2026-11-18 21:13:02,752  root       handle_request  DEBUG    Handling: '0111', header '7E0', ECU '7E0'
+2026-11-18 21:13:02,752  root       handle_request  DEBUG    Description: Throttle Position, PID THROTTLE_POS (0111)
+2026-11-18 21:13:02,752  root       handle_response DEBUG    Processing: '<pos_answer>4A</pos_answer>'
+2026-11-18 21:13:02,752  root       handle_response DEBUG    Write: '7E8 03 41 11 4A \r\r>'
+2026-11-18 21:13:02,753  root       run             DEBUG    Received '010F'
+2026-11-18 21:13:02,753  root       handle_request  DEBUG    Handling: '010F', header '7E0', ECU '7E0'
+2026-11-18 21:13:02,753  root       handle_request  DEBUG    Description: Intake Air Temp, PID INTAKE_TEMP (010F)
+2026-11-18 21:13:02,753  root       handle_response DEBUG    Processing: '<pos_answer>48</pos_answer>'
+2026-11-18 21:13:02,753  root       handle_response DEBUG    Write: '7E8 03 41 0F 48 \r\r>'
+2026-11-18 21:13:02,754  root       run             DEBUG    Received '0110'
+2026-11-18 21:13:02,754  root       handle_request  DEBUG    Handling: '0110', header '7E0', ECU '7E0'
+2026-11-18 21:13:02,754  root       handle_request  DEBUG    Description: Air Flow Rate (MAF), PID MAF (0110)
+2026-11-18 21:13:02,754  root       handle_response DEBUG    Processing: '<pos_answer>048D</pos_answer>'
+2026-11-18 21:13:02,754  root       handle_response DEBUG    Write: '7E8 04 41 10 04 8D \r\r>'
+2026-11-18 21:13:02,755  root       run             DEBUG    Received '012F'
+2026-11-18 21:13:02,755  root       handle_request  DEBUG    Handling: '012F', header '7E0', ECU '7E0'
+2026-11-18 21:13:02,755  root       handle_request  DEBUG    Description: Fuel Level Input, PID FUEL_LEVEL (012F)
+2026-11-18 21:13:02,755  root       handle_response DEBUG    Processing: '<pos_answer>B2</pos_answer>'
+2026-11-18 21:13:02,756  root       handle_response DEBUG    Write: '7E8 03 41 2F B2 \r\r>'
+2026-11-18 21:13:02,756  root       run             DEBUG    Received '0142'
+2026-11-18 21:13:02,757  root       handle_request  DEBUG    Handling: '0142', header '7E0', ECU '7E0'
+2026-11-18 21:13:02,757  root       handle_request  DEBUG    Description: Control module voltage, PID CONTROL_MODULE_VOLTAGE (0142)
+2026-11-18 21:13:02,757  root       handle_response DEBUG    Processing: '<pos_answer>3714</pos_answer>'
+2026-11-18 21:13:02,757  root       handle_response DEBUG    Write: '7E8 04 41 42 37 14 \r\r>'
+2026-11-18 21:13:03,747  root       run             DEBUG    Received '010C'
+2026-11-18 21:13:03,748  root       handle_request  DEBUG    Handling: '010C', header '7E0', ECU '7E0'
+2026-11-18 21:13:03,748  root       handle_request  DEBUG    Description: Engine RPM, PID RPM (010C)
+2026-11-18 21:13:03,748  root       handle_response DEBUG    Processing: '<pos_answer>2040</pos_answer>'
+2026-11-18 21:13:03,748  root       handle_response DEBUG    Write: '7E8 04 41 0C 20 40 \r\r>'
+2026-11-18 21:13:03,749  root       run             DEBUG    Received '010D'
+2026-11-18 21:13:03,749  root       handle_request  DEBUG    Handling: '010D', header '7E0', ECU '7E0'
+2026-11-18 21:13:03,749  root       handle_request  DEBUG    Description: Vehicle Speed, PID SPEED (010D)
+2026-11-18 21:13:03,750  root       handle_response DEBUG    Processing: '<pos_answer>2C</pos_answer>'
+2026-11-18 21:13:03,750  root       handle_response DEBUG    Write: '7E8 03 41 0D 2C \r\r>'
