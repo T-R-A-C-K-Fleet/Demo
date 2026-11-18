@@ -11,11 +11,61 @@ import CanPanel from "./components/CanPanel.jsx";
 import LogPanel from "./components/LogPanel.jsx";
 import RulCard from "./RulCard.jsx";
 
+const fleetVehicles = [
+  { id: "TRK-101", driver: "A. Reyes", status: "Ready", engine: 81, oil: 82, fuel: 7.6, rul: 120 },
+  { id: "TRK-102", driver: "M. Chen", status: "Working", engine: 94, oil: 41, fuel: 8.9, rul: 18 },
+  { id: "TRK-103", driver: "S. Okafor", status: "Ready", engine: 110, oil: 76, fuel: 7.9, rul: 96 },
+  { id: "TRK-104", driver: "L. Novak", status: "Out of commission", engine: 108, oil: 12, fuel: 9.8, rul: 3 },
+  { id: "TRK-105", driver: "J. Haddad", status: "Ready", engine: 83, oil: 90, fuel: 7.2, rul: 140 },
+  { id: "TRK-106", driver: "P. Silva", status: "Working", engine: 106, oil: 55, fuel: 8.4, rul: 27 },
+  { id: "TRK-107", driver: "K. Tanaka", status: "Ready", engine: 93, oil: 68, fuel: 7.7, rul: 74 },
+];
+
+const recentAlerts = [
+  { vehicle: "TRK-104", message: "Oil pressure critically low", time: "2 min ago", severity: "fault" },
+  { vehicle: "TRK-102", message: "Coolant temperature rising", time: "14 min ago", severity: "warning" },
+  { vehicle: "TRK-106", message: "Brake pad wear at 80%", time: "1 h ago", severity: "warning" },
+  { vehicle: "TRK-103", message: "Service due in 6 days", time: "3 h ago", severity: "info" },
+];
+
+const weeklyHealth = [
+  { day: "M", value: 72 },
+  { day: "T", value: 84 },
+  { day: "W", value: 78 },
+  { day: "T", value: 94 },
+  { day: "F", value: 88 },
+  { day: "S", value: 100 },
+  { day: "S", value: 97 },
+];
+
+function formatFailureEta(seconds) {
+  if (!Number.isFinite(seconds)) return "Failure risk detected";
+  const minutes = Math.ceil(seconds / 60);
+  return minutes <= 1 ? "Failure predicted within 1 minute" : `Failure predicted in about ${minutes} minutes`;
+}
+
 export default function App() {
   const t = useTelemetry();
   const [tab, setTab] = useState("obd");
   const [vehicle, setVehicle] = useState("V01");
+  const [fleetFilter, setFleetFilter] = useState("All");
   const [error, setError] = useState("");
+  const visibleVehicles = fleetVehicles.filter((item) => fleetFilter === "All" || item.status === fleetFilter);
+  const averageFuel = fleetVehicles.reduce((total, item) => total + item.fuel, 0) / fleetVehicles.length;
+  const activeAlerts = fleetVehicles.filter((item) => item.status !== "Ready").length;
+  const servicesDue = fleetVehicles.filter((item) => item.rul <= 30).length;
+  const liveRul = t.live?.rul;
+  const liveFailure = liveRul && ["degrading", "failed"].includes(liveRul.status)
+    ? {
+        vehicle: t.live.vehicle_id || vehicle,
+        message: liveRul.status === "failed"
+          ? "Failure threshold reached"
+          : formatFailureEta(liveRul.rul_s),
+        time: "Live now",
+        severity: liveRul.status === "failed" ? "fault" : "warning",
+      }
+    : null;
+  const displayedAlerts = liveFailure ? [liveFailure, ...recentAlerts] : recentAlerts;
 
   // Every button goes through here: errors from the server (e.g. "Start the emulator first.") show in a banner.
   const act = useCallback(async (path, body) => {
@@ -37,11 +87,16 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <div className="brand">
-          <h1>Fleet Data Pipeline</h1>
-          <p>CSV → ELM327 emulator → python-OBD → CSV</p>
+        <div className="nav-inner">
+          <a className="nav-brand" href="#fleet" aria-label="T.R.A.C.K. home">T.R.A.C.K.</a>
+          <nav className="nav-links" aria-label="Main navigation">
+            <a href="#fleet">Home</a>
+            <a href="#fleet-table">Vehicles</a>
+            <a href="#alerts">Alerts</a>
+            <a href="#telemetry">Live data</a>
+          </nav>
+          <a className="nav-dashboard" href="#fleet">Dashboard</a>
         </div>
-        <StatusPills connected={t.connected} status={t.status} />
       </header>
 
       {error && (
@@ -53,47 +108,160 @@ export default function App() {
         </div>
       )}
 
-      <main className="layout">
-        <aside className="side">
-          <EmulatorCard status={t.status} act={act} />
-          <FeedCard status={t.status} dataset={t.dataset} progress={t.progress} act={act} />
-        </aside>
-
-        <section className="main card">
-          <div className="tabs" role="tablist">
-            <button role="tab" aria-selected={tab === "obd"} className={tab === "obd" ? "on" : ""} onClick={() => setTab("obd")}>
-              <span className="step">3</span> Read and record (OBD-II)
-            </button>
-            <button role="tab" aria-selected={tab === "can"} className={tab === "can" ? "on" : ""} onClick={() => setTab("can")}>
-              <span className="step">4</span> CAN bus
-            </button>
+      <section className="fleet-overview" id="fleet" aria-labelledby="fleet-heading">
+        <div className="overview-heading">
+          <h1 id="fleet-heading">Fleet overview</h1>
+          <div className="fleet-filters" role="group" aria-label="Filter vehicles by status">
+            {["All", "Ready", "Working", "Out of commission"].map((filter) => (
+              <button
+                type="button"
+                key={filter}
+                className={`filter-chip ${fleetFilter === filter ? "active" : ""}`}
+                aria-pressed={fleetFilter === filter}
+                onClick={() => setFleetFilter(filter)}
+              >
+                {filter}
+              </button>
+            ))}
           </div>
-
-          {tab === "obd" ? (
-            <div className="pane" role="tabpanel">
-              <RecordBar status={t.status} vehicle={vehicle} setVehicle={setVehicle} out={t.out} act={act} />
-              <RulCard frame={t.live} />
-              <Tiles live={t.live} />
-              <LiveChart history={t.history} live={t.live} />
+        </div>
+        <p className="sample-note">Sample fleet data · select a vehicle to use its ID in live diagnostics</p>
+        {liveFailure && (
+          <div className={`live-failure-alert ${liveFailure.severity}`} role="alert">
+            <span className="live-alert-indicator" aria-hidden="true" />
+            <div>
+              <strong>{liveFailure.vehicle} · {liveFailure.message}</strong>
+              <span>{liveRul.status === "failed" ? "Vehicle failure detected. Inspect before returning it to service." : "Predicted from live vehicle health."}</span>
             </div>
-          ) : (
-            <div className="pane" role="tabpanel">
-              <CanPanel
-                status={t.status}
-                vehicle={vehicle}
-                info={t.canInfo}
-                stat={t.canStat}
-                frames={t.canFrames}
-                signals={t.canSignals}
-                act={act}
-                clear={t.clearCan}
-              />
-            </div>
-          )}
-        </section>
-      </main>
+            <span className="live-label">LIVE</span>
+          </div>
+        )}
 
-      <LogPanel log={t.log} />
+        <div className="fleet-stats" aria-label="Fleet summary">
+          <article className="metric-card">
+            <strong>{fleetVehicles.length}</strong><span>Vehicles tracked</span>
+          </article>
+          <article className="metric-card">
+            <strong>{activeAlerts}</strong><span>Active alerts</span>
+          </article>
+          <article className="metric-card">
+            <strong>{averageFuel.toFixed(1)}</strong><span>Avg fuel use (L/100 km)</span>
+          </article>
+          <article className="metric-card">
+            <strong>{servicesDue}</strong><span>Service due within 30 days</span>
+          </article>
+        </div>
+
+        <div className="overview-grid">
+          <section className="dashboard-panel fleet-table-panel" id="fleet-table" aria-label="Fleet vehicles">
+            <div className="fleet-table-wrap">
+              <table className="fleet-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Vehicle</th>
+                    <th scope="col">Driver</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Engine °C</th>
+                    <th scope="col">Oil</th>
+                    <th scope="col">L/100 km</th>
+                    <th scope="col">RUL (days)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visibleVehicles.map((item) => (
+                    <tr key={item.id} className={vehicle === item.id ? "selected" : ""}>
+                      <td><button className="vehicle-link" onClick={() => setVehicle(item.id)}>{item.id}</button></td>
+                      <td>{item.driver}</td>
+                      <td><span className={`status-tag ${item.status === "Ready" ? "ready" : item.status === "Working" ? "working" : "out"}`}>{item.status}</span></td>
+                      <td>{item.engine}</td>
+                      <td>{item.oil}%</td>
+                      <td>{item.fuel.toFixed(1)}</td>
+                      <td>{item.rul}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <aside className="dashboard-aside">
+            <section className="dashboard-panel alerts-panel" id="alerts" aria-labelledby="alerts-heading">
+              <h2 id="alerts-heading">Recent alerts</h2>
+              <ul className="alert-list">
+                {displayedAlerts.map((alert, index) => (
+                  <li key={`${alert.vehicle}-${alert.message}`}>
+                    <span className={`alert-dot ${alert.severity}`} />
+                    <div>
+                      <p><strong>{alert.vehicle}:</strong> {alert.message}</p>
+                      <time>{alert.time}</time>
+                    </div>
+                    {liveFailure && index === 0 && <span className="live-label">LIVE</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section className="dashboard-panel health-panel" aria-labelledby="health-heading">
+              <h2 id="health-heading">Fleet health, last 7 days</h2>
+              <div className="health-chart" role="img" aria-label="Fleet health scores: Monday 72, Tuesday 84, Wednesday 78, Thursday 94, Friday 88, Saturday 100, Sunday 97 percent">
+                {weeklyHealth.map((item, index) => (
+                  <div className="health-bar-group" key={`${item.day}-${index}`}>
+                    <span className="health-bar" style={{ height: `${item.value}%` }} />
+                    <span className="health-day">{item.day}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <details className="ops-section" id="telemetry">
+        <summary>
+          <span>Live telemetry &amp; diagnostics</span>
+          <StatusPills connected={t.connected} status={t.status} />
+        </summary>
+        <div className="ops-content">
+          <main className="layout">
+            <aside className="side">
+              <EmulatorCard status={t.status} act={act} />
+              <FeedCard status={t.status} dataset={t.dataset} progress={t.progress} act={act} />
+            </aside>
+
+            <section className="main card">
+              <div className="tabs" role="tablist">
+                <button role="tab" aria-selected={tab === "obd"} className={tab === "obd" ? "on" : ""} onClick={() => setTab("obd")}>
+                  <span className="step">3</span> Read and record (OBD-II)
+                </button>
+                <button role="tab" aria-selected={tab === "can"} className={tab === "can" ? "on" : ""} onClick={() => setTab("can")}>
+                  <span className="step">4</span> CAN bus
+                </button>
+              </div>
+
+              {tab === "obd" ? (
+                <div className="pane" role="tabpanel">
+                  <RecordBar status={t.status} vehicle={vehicle} setVehicle={setVehicle} out={t.out} act={act} />
+                  <RulCard frame={t.live} />
+                  <Tiles live={t.live} />
+                  <LiveChart history={t.history} live={t.live} />
+                </div>
+              ) : (
+                <div className="pane" role="tabpanel">
+                  <CanPanel
+                    status={t.status}
+                    vehicle={vehicle}
+                    info={t.canInfo}
+                    stat={t.canStat}
+                    frames={t.canFrames}
+                    signals={t.canSignals}
+                    act={act}
+                    clear={t.clearCan}
+                  />
+                </div>
+              )}
+            </section>
+          </main>
+          <LogPanel log={t.log} />
+        </div>
+      </details>
     </div>
   );
 }
