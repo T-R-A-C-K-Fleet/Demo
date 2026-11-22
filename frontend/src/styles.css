@@ -236,12 +236,14 @@ td.empty { color: var(--muted); font-family: var(--sans); white-space: normal; p
 .fleet-table tbody tr:nth-child(even) { background: #fffaf9; }
 .fleet-table tbody tr:last-child td { border-bottom: 0; }
 .fleet-table tbody tr.selected { background: #f7e5e2; }
+.fleet-table tbody tr.failed { background: #ffd9de; }
 .fleet-table .vehicle-link { border: 0; padding: 0; background: transparent; color: #2f2927; font: 700 12px Arial, sans-serif; cursor: pointer; }
 .fleet-table .vehicle-link:hover { color: var(--accent); text-decoration: underline; }
 .status-tag { display: inline-block; max-width: 140px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; padding: 4px 8px; border-radius: 8px; font-size: 10px; line-height: 1.2; font-weight: 700; }
 .status-tag.ready { background: #278052; color: #fff; }
-.status-tag.working { background: #edbd55; color: #392a0a; }
+.status-tag.on-mission { background: #edbd55; color: #392a0a; }
 .status-tag.out { background: #cb443b; color: #fff; }
+.status-tag.failed { background: #ff1744; color: #fff; box-shadow: 0 0 0 2px #ff9aab; }
 .dashboard-aside { display: flex; flex-direction: column; gap: 12px; }
 .dashboard-panel h2 { margin: 0 0 10px; font: 700 14px Arial, Helvetica, sans-serif; }
 .alert-list { list-style: none; margin: 0; padding: 0; }

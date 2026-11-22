@@ -12,17 +12,17 @@ import LogPanel from "./components/LogPanel.jsx";
 import RulCard from "./RulCard.jsx";
 
 const fleetVehicles = [
-  { id: "TRK-101", driver: "A. Reyes", status: "Ready", engine: 81, oil: 82, fuel: 7.6, rul: 120 },
-  { id: "TRK-102", driver: "M. Chen", status: "Working", engine: 94, oil: 41, fuel: 8.9, rul: 18 },
-  { id: "TRK-103", driver: "S. Okafor", status: "Ready", engine: 110, oil: 76, fuel: 7.9, rul: 96 },
-  { id: "TRK-104", driver: "L. Novak", status: "Out of commission", engine: 108, oil: 12, fuel: 9.8, rul: 3 },
-  { id: "TRK-105", driver: "J. Haddad", status: "Ready", engine: 83, oil: 90, fuel: 7.2, rul: 140 },
-  { id: "TRK-106", driver: "P. Silva", status: "Working", engine: 106, oil: 55, fuel: 8.4, rul: 27 },
-  { id: "TRK-107", driver: "K. Tanaka", status: "Ready", engine: 93, oil: 68, fuel: 7.7, rul: 74 },
+  { id: "TRK-101", driver: "A. Reyes", status: "Ready", engine: 81, voltage: 12.6, fuel: 7.6, rulDays: 120, rulPercent: 85 },
+  { id: "TRK-102", driver: "M. Chen", status: "On a mission", engine: 94, voltage: 12.4, fuel: 8.9, rulDays: 18, rulPercent: 76 },
+  { id: "TRK-103", driver: "S. Okafor", status: "Ready", engine: 110, voltage: 13.1, fuel: 7.9, rulDays: 96, rulPercent: 92 },
+  { id: "TRK-104", driver: "L. Novak", status: "On a mission", engine: 108, voltage: 12.1, fuel: 9.8, rulDays: 3, rulPercent: 68 },
+  { id: "TRK-105", driver: "J. Haddad", status: "Ready", engine: 83, voltage: 12.8, fuel: 7.2, rulDays: 140, rulPercent: 88 },
+  { id: "TRK-106", driver: "P. Silva", status: "Out of commission", engine: 106, voltage: 12.5, fuel: 8.4, rulDays: 27, rulPercent: 35 },
+  { id: "TRK-107", driver: "K. Tanaka", status: "Ready", engine: 93, voltage: 12.9, fuel: 7.7, rulDays: 74, rulPercent: 81 },
 ];
 
 const recentAlerts = [
-  { vehicle: "TRK-104", message: "Oil pressure critically low", time: "2 min ago", severity: "fault" },
+  { vehicle: "TRK-106", message: "RUL below 40% threshold", time: "Sample data", severity: "fault" },
   { vehicle: "TRK-102", message: "Coolant temperature rising", time: "14 min ago", severity: "warning" },
   { vehicle: "TRK-106", message: "Brake pad wear at 80%", time: "1 h ago", severity: "warning" },
   { vehicle: "TRK-103", message: "Service due in 6 days", time: "3 h ago", severity: "info" },
@@ -50,13 +50,15 @@ export default function App() {
   const [fleetVehicle, setFleetVehicle] = useState("TRK-104");
   const [fleetFilter, setFleetFilter] = useState("All");
   const [error, setError] = useState("");
-  const visibleVehicles = fleetVehicles.filter((item) => fleetFilter === "All" || item.status === fleetFilter);
-  const averageFuel = fleetVehicles.reduce((total, item) => total + item.fuel, 0) / fleetVehicles.length;
-  const activeAlerts = fleetVehicles.filter((item) => item.status !== "Ready").length;
-  const servicesDue = fleetVehicles.filter((item) => item.rul <= 30).length;
   const liveRul = t.live?.rul;
   const liveSimulatorId = t.live?.vehicle_id;
   const liveFleetId = simulatorToVehicle[liveSimulatorId] || liveSimulatorId || fleetVehicle;
+  const statusForVehicle = (item) =>
+    liveRul?.status === "failed" && liveFleetId === item.id ? "Failed" : item.status;
+  const visibleVehicles = fleetVehicles.filter((item) => fleetFilter === "All" || statusForVehicle(item) === fleetFilter);
+  const averageFuel = fleetVehicles.reduce((total, item) => total + item.fuel, 0) / fleetVehicles.length;
+  const activeAlerts = fleetVehicles.filter((item) => statusForVehicle(item) !== "Ready").length;
+  const servicesDue = fleetVehicles.filter((item) => item.rulDays <= 30).length;
   const liveFailure = liveRul && ["degrading", "failed"].includes(liveRul.status)
     ? {
         vehicle: liveFleetId,
@@ -122,7 +124,7 @@ export default function App() {
         <div className="overview-heading">
           <h1 id="fleet-heading">Fleet overview</h1>
           <div className="fleet-filters" role="group" aria-label="Filter vehicles by status">
-            {["All", "Ready", "Working", "Out of commission"].map((filter) => (
+            {["All", "Ready", "On a mission", "Failed", "Out of commission"].map((filter) => (
               <button
                 type="button"
                 key={filter}
@@ -171,26 +173,31 @@ export default function App() {
                     <th scope="col">Vehicle</th>
                     <th scope="col">Driver</th>
                     <th scope="col">Status</th>
-                    <th scope="col">Engine °C</th>
+                    <th scope="col">Oil Temp °C</th>
                     <th scope="col">Voltage</th>
                     <th scope="col">Fuel</th>
-                    <th scope="col">RUL (days)</th>
+                    <th scope="col">RUL (%)</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {visibleVehicles.map((item) => (
-                    <tr key={item.id} className={fleetVehicle === item.id ? "selected" : ""}>
+                  {visibleVehicles.map((item) => {
+                    const status = statusForVehicle(item);
+                    return (
+                    <tr key={item.id} className={`${fleetVehicle === item.id ? "selected " : ""}${status === "Failed" ? "failed" : ""}`}>
                       <td><button className="vehicle-link" onClick={() => selectFleetVehicle(item.id)}>{item.id}</button></td>
                       <td>{item.driver}</td>
-                      <td><span className={`status-tag ${item.status === "Ready" ? "ready" : item.status === "Working" ? "working" : "out"}`}>{item.status}</span></td>
+                      <td><span className={`status-tag ${status === "Ready" ? "ready" : status === "On a mission" ? "on-mission" : status === "Failed" ? "failed" : "out"}`}>{status}</span></td>
                       <td>{liveData && liveFleetId === item.id ? Number(liveData.coolant ?? item.engine).toFixed(1) : item.engine}</td>
-                      <td>{liveData && liveFleetId === item.id ? `${Number(liveData.voltage ?? 0).toFixed(2)} V` : `${item.oil}%`}</td>
-                      <td>{liveData && liveFleetId === item.id ? `${Number(liveData.fuel ?? item.fuel).toFixed(1)}%` : `${item.fuel.toFixed(1)} L/100`}</td>
-                      <td>{liveRul && liveFleetId === item.id
-                        ? (liveRul.rul_s == null ? "N/A" : `${Math.max(0, liveRul.rul_s / 86400).toFixed(2)} d`)
-                        : item.rul}</td>
+                      <td>{liveData && liveFleetId === item.id
+                        ? Number(liveData.voltage ?? item.voltage).toFixed(1)
+                        : item.voltage.toFixed(1)}</td>
+                      <td>{item.fuel.toFixed(1)} L/100 km</td>
+                      <td>{liveRul && liveFleetId === item.id && Number.isFinite(liveRul.health_index)
+                        ? `${Math.round(liveRul.health_index * 100)}%`
+                        : `${item.rulPercent}%`}</td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
