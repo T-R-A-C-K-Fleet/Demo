@@ -19,7 +19,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile, WebSocket, WebSock
 from pydantic import BaseModel
 from rul import RULEstimator
 
-state = {"emulator": False, "recording": False, "can": False, "replay": False}
+state = {"emulator": False, "recording": False, "can": False, "replay": False, "vehicle": "V01"}
 dataset = None
 clients: set[asyncio.Queue] = set()
 estimators = defaultdict(RULEstimator)
@@ -41,9 +41,10 @@ def set_state(**kw):
 
 # ------------------------------------------------------------------ fake data
 def sample(t):
+    vehicle_id = state["vehicle"]
     frame = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "vehicle_id": "V01",
+        "vehicle_id": vehicle_id,
         "rpm": round(2500 + 1500 * math.sin(t / 3), 1),
         "speed": round(80 + 50 * math.sin(t / 5), 1),
         "coolant": round(min(112, 60 + (t % 120) / 2), 1),
@@ -54,7 +55,7 @@ def sample(t):
         "fuel": round(max(5, 80 - (t % 600) / 8), 1),
         "voltage": round(13.9 + 0.3 * math.sin(t), 2),
     }
-    frame["rul"] = estimators["V01"].update(frame)
+    frame["rul"] = estimators[vehicle_id].update(frame)
     return frame
 
 
@@ -187,7 +188,7 @@ async def manual(b: Manual):
 @app.post("/api/collect/start")
 async def collect_start(b: CollectStart):
     need_emulator()
-    set_state(recording=True)
+    set_state(recording=True, vehicle=b.vehicle)
     publish("out", f"recording to collected_{b.vehicle}_demo.csv")
     return state
 

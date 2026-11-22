@@ -255,11 +255,12 @@ td.empty { color: var(--muted); font-family: var(--sans); white-space: normal; p
 .alert-dot.fault { background: var(--red); }
 .alert-dot.warning { background: #edbd55; }
 .alert-dot.info { background: var(--accent); }
-.health-panel { min-height: 160px; }
-.health-chart { height: 110px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 0 2px; }
-.health-bar-group { height: 100%; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
-.health-bar { display: block; width: 100%; max-width: 30px; min-height: 4px; background: #315998; border-radius: 2px 2px 0 0; }
-.health-day { color: var(--muted); font-size: 11px; line-height: 1; }
+.live-vehicle-panel { min-height: 160px; }
+.live-vehicle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.live-vehicle-grid div { min-width: 0; padding: 8px; background: #fffaf9; border: 1px solid #ecd2cd; border-radius: 8px; }
+.live-vehicle-grid dt { color: var(--muted); font-size: 10px; }
+.live-vehicle-grid dd { margin: 2px 0 0; font: 700 13px var(--mono); }
+.live-vehicle-empty { color: var(--muted); font-size: 12px; line-height: 1.5; }
 .ops-section { width: min(1200px, calc(100% - 48px)); margin: 16px auto 0; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
 .ops-section > summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; cursor: pointer; font-size: 14px; font-weight: 700; }
 .ops-section > summary::marker { color: var(--accent); }

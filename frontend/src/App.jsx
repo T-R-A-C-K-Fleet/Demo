@@ -28,15 +28,14 @@ const recentAlerts = [
   { vehicle: "TRK-103", message: "Service due in 6 days", time: "3 h ago", severity: "info" },
 ];
 
-const weeklyHealth = [
-  { day: "M", value: 72 },
-  { day: "T", value: 84 },
-  { day: "W", value: 78 },
-  { day: "T", value: 94 },
-  { day: "F", value: 88 },
-  { day: "S", value: 100 },
-  { day: "S", value: 97 },
-];
+const vehicleToSimulator = {
+  "TRK-101": "V02",
+  "TRK-104": "V01",
+};
+
+const simulatorToVehicle = Object.fromEntries(
+  Object.entries(vehicleToSimulator).map(([vehicle, simulator]) => [simulator, vehicle])
+);
 
 function formatFailureEta(seconds) {
   if (!Number.isFinite(seconds)) return "Failure risk detected";
@@ -48,6 +47,7 @@ export default function App() {
   const t = useTelemetry();
   const [tab, setTab] = useState("obd");
   const [vehicle, setVehicle] = useState("V01");
+  const [fleetVehicle, setFleetVehicle] = useState("TRK-104");
   const [fleetFilter, setFleetFilter] = useState("All");
   const [error, setError] = useState("");
   const visibleVehicles = fleetVehicles.filter((item) => fleetFilter === "All" || item.status === fleetFilter);
@@ -55,9 +55,11 @@ export default function App() {
   const activeAlerts = fleetVehicles.filter((item) => item.status !== "Ready").length;
   const servicesDue = fleetVehicles.filter((item) => item.rul <= 30).length;
   const liveRul = t.live?.rul;
+  const liveSimulatorId = t.live?.vehicle_id;
+  const liveFleetId = simulatorToVehicle[liveSimulatorId] || liveSimulatorId || fleetVehicle;
   const liveFailure = liveRul && ["degrading", "failed"].includes(liveRul.status)
     ? {
-        vehicle: t.live.vehicle_id || vehicle,
+        vehicle: liveFleetId,
         message: liveRul.status === "failed"
           ? "Failure threshold reached"
           : formatFailureEta(liveRul.rul_s),
@@ -66,6 +68,14 @@ export default function App() {
       }
     : null;
   const displayedAlerts = liveFailure ? [liveFailure, ...recentAlerts] : recentAlerts;
+  const selectedLiveVehicle = fleetVehicles.find((item) => item.id === fleetVehicle);
+  const liveData = liveFleetId === fleetVehicle ? t.live : null;
+  const liveRulForSelection = liveData?.rul;
+
+  const selectFleetVehicle = (id) => {
+    setFleetVehicle(id);
+    setVehicle(vehicleToSimulator[id] || id);
+  };
 
   // Every button goes through here: errors from the server (e.g. "Start the emulator first.") show in a banner.
   const act = useCallback(async (path, body) => {
@@ -162,21 +172,23 @@ export default function App() {
                     <th scope="col">Driver</th>
                     <th scope="col">Status</th>
                     <th scope="col">Engine °C</th>
-                    <th scope="col">Oil</th>
-                    <th scope="col">L/100 km</th>
+                    <th scope="col">Voltage</th>
+                    <th scope="col">Fuel</th>
                     <th scope="col">RUL (days)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {visibleVehicles.map((item) => (
-                    <tr key={item.id} className={vehicle === item.id ? "selected" : ""}>
-                      <td><button className="vehicle-link" onClick={() => setVehicle(item.id)}>{item.id}</button></td>
+                    <tr key={item.id} className={fleetVehicle === item.id ? "selected" : ""}>
+                      <td><button className="vehicle-link" onClick={() => selectFleetVehicle(item.id)}>{item.id}</button></td>
                       <td>{item.driver}</td>
                       <td><span className={`status-tag ${item.status === "Ready" ? "ready" : item.status === "Working" ? "working" : "out"}`}>{item.status}</span></td>
-                      <td>{item.engine}</td>
-                      <td>{item.oil}%</td>
-                      <td>{item.fuel.toFixed(1)}</td>
-                      <td>{item.rul}</td>
+                      <td>{liveData && liveFleetId === item.id ? Number(liveData.coolant ?? item.engine).toFixed(1) : item.engine}</td>
+                      <td>{liveData && liveFleetId === item.id ? `${Number(liveData.voltage ?? 0).toFixed(2)} V` : `${item.oil}%`}</td>
+                      <td>{liveData && liveFleetId === item.id ? `${Number(liveData.fuel ?? item.fuel).toFixed(1)}%` : `${item.fuel.toFixed(1)} L/100`}</td>
+                      <td>{liveRul && liveFleetId === item.id
+                        ? (liveRul.rul_s == null ? "N/A" : `${Math.max(0, liveRul.rul_s / 86400).toFixed(2)} d`)
+                        : item.rul}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -199,16 +211,24 @@ export default function App() {
                 ))}
               </ul>
             </section>
-            <section className="dashboard-panel health-panel" aria-labelledby="health-heading">
-              <h2 id="health-heading">Fleet health, last 7 days</h2>
-              <div className="health-chart" role="img" aria-label="Fleet health scores: Monday 72, Tuesday 84, Wednesday 78, Thursday 94, Friday 88, Saturday 100, Sunday 97 percent">
-                {weeklyHealth.map((item, index) => (
-                  <div className="health-bar-group" key={`${item.day}-${index}`}>
-                    <span className="health-bar" style={{ height: `${item.value}%` }} />
-                    <span className="health-day">{item.day}</span>
-                  </div>
-                ))}
-              </div>
+            <section className="dashboard-panel live-vehicle-panel" aria-labelledby="live-vehicle-heading">
+              <h2 id="live-vehicle-heading">Selected vehicle · {fleetVehicle}</h2>
+              {liveData ? (
+                <dl className="live-vehicle-grid">
+                  <div><dt>RPM</dt><dd>{Number(liveData.rpm ?? 0).toFixed(0)}</dd></div>
+                  <div><dt>Speed</dt><dd>{Number(liveData.speed ?? 0).toFixed(1)} km/h</dd></div>
+                  <div><dt>Coolant</dt><dd>{Number(liveData.coolant ?? 0).toFixed(1)} °C</dd></div>
+                  <div><dt>Voltage</dt><dd>{Number(liveData.voltage ?? 0).toFixed(2)} V</dd></div>
+                  <div><dt>Fuel</dt><dd>{Number(liveData.fuel ?? 0).toFixed(1)}%</dd></div>
+                  <div><dt>Health</dt><dd>{liveRulForSelection ? `${Math.round(liveRulForSelection.health_index * 100)}%` : "-"}</dd></div>
+                </dl>
+              ) : (
+                <p className="live-vehicle-empty">
+                  {selectedLiveVehicle
+                    ? `${vehicleToSimulator[fleetVehicle] || fleetVehicle} is mapped. Start the simulator to stream live data.`
+                    : "Select a vehicle to view its live simulator data."}
+                </p>
+              )}
             </section>
           </aside>
         </div>
