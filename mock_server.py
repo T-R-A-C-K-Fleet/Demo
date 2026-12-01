@@ -53,7 +53,7 @@ def sample(t):
         "intake": round(33 + 3 * math.sin(t / 9), 1),
         "maf": round(12.5 + 4 * math.sin(t / 3), 2),
         "fuel": round(max(5, 80 - (t % 600) / 8), 1),
-        "voltage": 12.4 if vehicle_id == "V01" else round(13.9 + 0.3 * math.sin(t), 2),
+        "voltage": round(13.9 + 0.3 * math.sin(t), 2),
     }
     frame["rul"] = estimators[vehicle_id].update(frame)
     return frame
